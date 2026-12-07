@@ -1,46 +1,46 @@
 RP1B Task 2 - Variant Calling Pipeline
-This repository contains my submission for RP1B Task 2, which focuses on mutation simulation, variant calling and the development of a combined variant-calling pipeline using bcftools and Snippy.
-Project Structure
-1. Notebooks
-- Task_2_pt1_simulation.ipynb
-  Introduces simulated SNPs and insertions/deletions (indels) into reference genomes and generates files containing the known mutations.
-- Task_2_pt1_variant_calling.ipynb
-  Performs variant calling on simulated sequencing reads and evaluates the results against the known mutations.
-- Task_2_pt2_pipeline.ipynb
-  Implements the combined variant-calling pipeline using bcftools and Snippy. It includes read mapping, variant calling, VCF normalisation, comparison, combination and confidence scoring.
 
-2. Scripts
-The scripts/ directory contains Python scripts used to develop and run different stages of the project, including mutation simulation, variant processing and pipeline execution.
+This repository contains my submission for RP1B Task 2, covering mutation simulation, sequencing read generation, variant calling and the development of a combined variant-calling pipeline using bcftools and Snippy.
 
-3. Input Data
-The pipeline_input/ directory contains the reference genome and real sequencing data used for the E. coli analysis.
-- EcoliK12-MG1655.fasta - Reference genome.
-- SRR25083113_1.fastq.gz - Forward sequencing reads.
-- SRR25083113_2.fastq.gz - Reverse sequencing reads.
-  
-The data/ directory contains the reference genomes and associated files used for simulated datasets.
-- EcoliK12-MG1655_simulated/ - Contains the E. coli K-12 reference genome, mutated genome and known variant files.
-- NC_037282.1_simulated/ - Contains the NC_037282.1 reference genome, mutated genome and known variant files.
+Repository Structure
 
-4. Simulated Reads
-The simulated_reads/ directory contains sequencing reads generated from the mutated reference genomes.
-- EcoliK12_R1.fastq - Simulated reads for the E. coli K-12 dataset.
-- NC_037282_R1.fastq - Simulated reads for the NC_037282.1 dataset.
+1. code/
+This directory contains the Jupyter notebooks used to develop and execute the different stages of the project.
+- EcoliK12-MG1655_mutationsim....ipynb
+  Simulates mutations in the E. coli K-12 reference genome, including SNPs and insertions/deletions.
+- NC_037282.1_mutationsim.ipynb
+  Performs mutation simulation using the NC_037282.1 reference genome.
+- simulated_reads.ipynb
+  Generates simulated sequencing reads from the mutated reference genomes.
+- part2_pipeline_script (1).ipynb
+  Implements the combined variant-calling pipeline using bcftools and Snippy. Includes read mapping, variant calling, VCF normalisation, comparison and combination of variant calls, and confidence score assignment.
+- validation.ipynb
+  Validates the variant-calling results against the known simulated mutations and evaluates pipeline performance using precision and recall.
 
-5. Results and Validation
-The results/ directory contains the report explaining the entire assignments results and discussions
+2. results/
+This directory contains the project report and visual outputs.
+- report_RP1B.md
+  Contains the methods, results, discussion and conclusions for the project.
+- tview_score1_SNP.png
+  Samtools tview visualisation of a representative Score 1 SNP.
+- tview_score1_indel.png
+  Samtools tview visualisation of a representative Score 1 insertion.
+- tview_score2_SNP.png
+  Samtools tview visualisation of a representative Score 2 SNP.
 
-6. Running the Code
-The notebooks should be run in the following order:
-1. Task_2_pt1_simulation.ipynb
-   Requires Python 3.
-2. Task_2_pt1_variant_calling.ipynb
-   Requires Python 3, minimap2, samtools and bcftools.
-3. Task_2_pt2_pipeline.ipynb
-   Requires Python 3, minimap2, samtools, bcftools and Snippy.
-The project was developed and executed using the CLIMB computing environment.
+3. Other Files
+- LICENSE
+  Specifies the licence associated with this repository.
+- README.md
+  Provides an overview of the project, repository structure and instructions for running the notebooks.
 
-7. AI Statement
+The notebooks were developed and executed in the CLIMB computing environment.
+CLIMB Data Location
+The larger input and intermediate files, including reference FASTA files, FASTQ sequencing reads, SAM/BAM alignment files and VCF variant files, are stored on CLIMB rather than in this GitHub repository.
+CLIMB project directory:
+shared-team/snb49_task2
+The relevant input data, alignment files, variant-calling outputs and validation files can be accessed from this directory.
 
+4. AI Statement
 I used AI tools during this project to help me understand bioinformatics concepts, troubleshoot Python code, and understand errors encountered during implementation. I also used AI assistance to improve the clarity and presentation of my report and project documentation.
 I ran the code, reviewed the outputs and examined the results generated by the pipeline. I take responsibility for the submitted implementation, analysis, interpretation and final report.
